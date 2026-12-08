@@ -26,7 +26,7 @@ const { render, structuredData, serviceStructuredData, dictionaries } = await im
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const LANGS = Object.keys(dictionaries)
 
-// Todas las páginas del sitio: inicio, aviso de privacidad y una por servicio.
+// Todas las páginas del sitio: inicio, aviso de privacidad, manufactura y una por servicio.
 const pageIds = ['home', 'privacy', ...dictionaries.es.servicePages.pages.map((p) => p.id)]
 
 // Archivo de salida de cada ruta: /privacidad se sirve desde privacidad.html y /en/ desde en/index.html.

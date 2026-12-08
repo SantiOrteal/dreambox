@@ -2,17 +2,22 @@ import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './App.jsx'
 import Privacy from './pages/Privacy.jsx'
+import Manufacturing from './pages/Manufacturing.jsx'
 import ServicePage from './pages/ServicePage.jsx'
 import { LangProvider, dictionaries } from './i18n'
 import { site } from './content/site'
 
 export { dictionaries }
 
+// Inicio, privacidad y manufactura tienen su propio componente; el resto son páginas de servicio.
+const pages = { home: App, privacy: Privacy, manufacturing: Manufacturing }
+
 export function render(page = 'home', lang = 'es') {
+  const Page = pages[page]
   return renderToString(
     <StrictMode>
       <LangProvider lang={lang}>
-        {page === 'home' ? <App /> : page === 'privacy' ? <Privacy /> : <ServicePage id={page} />}
+          {Page ? <Page /> : <ServicePage id={page} />}
       </LangProvider>
     </StrictMode>,
   )
@@ -43,7 +48,8 @@ export function serviceStructuredData(id, lang = 'es') {
         { '@type': 'ListItem', position: 2, name: page.name, item: url },
       ],
     },
-    {
+    // Solo si la página muestra preguntas frecuentes (manufactura no las tiene).
+    page.faqs && {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       inLanguage: t.locale,
@@ -53,7 +59,7 @@ export function serviceStructuredData(id, lang = 'es') {
         acceptedAnswer: { '@type': 'Answer', text: f.a },
       })),
     },
-  ]
+  ].filter(Boolean)
 }
 
 // Datos estructurados (schema.org) para que Google entienda la empresa, sus servicios y el FAQ, en cada idioma.

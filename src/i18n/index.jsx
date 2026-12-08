@@ -11,7 +11,7 @@ const withPages = (dict, servicePages) => ({
   paths: { ...dict.paths, ...Object.fromEntries(servicePages.pages.map((p) => [p.id, p.path])) },
 })
 
-// Idiomas del sitio. Español en "/", "/privacidad" y las páginas de servicio; inglés bajo "/en/".
+// Idiomas del sitio. Español en "/", "/privacidad", "/manufactura" y las páginas de servicio; inglés bajo "/en/".
 export const dictionaries = { es: withPages(es, esPages), en: withPages(en, enPages) }
 export const LANGS = ['es', 'en']
 

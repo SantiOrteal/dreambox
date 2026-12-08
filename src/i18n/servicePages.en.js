@@ -106,56 +106,18 @@ const en = {
         { q: 'Who owns the system when the project ends?', a: "Access, accounts, files and documentation are in your company's name from day one." },
         { q: 'Do you offer support after delivery?', a: 'Yes. You can add monthly maintenance for updates, improvements and support. It is optional, with no long contract.' },
       ],
-      related: ['modernizacion', 'manufactura', 'automatizacion'],
+      related: ['modernizacion', 'manufacturing', 'automatizacion'],
     },
 
     {
-      id: 'manufactura',
+      // Manufactura tiene su propia página (src/pages/Manufacturing.jsx); aquí solo aporta ruta, título y descripción.
+      id: 'manufacturing',
       icon: 'Factory',
-      path: '/en/manufacturing-software',
+      path: '/en/manufacturing',
       name: 'Manufacturing software',
-      title: 'Manufacturing Software for Auto Suppliers | DreamBox Dev',
+      title: 'Manufacturing Software: PPAP, Tooling & Andon | DreamBox Dev',
       description:
-        'A platform for plants and automotive suppliers: PPAP, tooling, Andon, scrap and traceability. Installed in your plant, by module. Book a demo.',
-      eyebrow: 'Dreambox Manufacturing',
-      h1: 'Manufacturing software built from the shop floor up',
-      intro:
-        'Dreambox Manufacturing grew out of the system we have built and maintained for over 10 years for an auto parts plant. It brings PPAP, tooling, Andon, scrap and more into one modern platform installed in your plant.',
-      problemsTitle: 'For plants dealing with this today',
-      problems: [
-        'PPAP files live in folders and emails, and putting them together for the customer takes days.',
-        'What happens to molds and tools gets recorded on paper, if at all.',
-        'When a claim comes in, finding which lot went into each run takes too long.',
-        "Quality and production data sit in systems that don't talk to each other.",
-        "Big solutions cost too much or don't fit how your plant works.",
-      ],
-      includesTitle: 'Platform modules',
-      includes: [
-        { title: 'PPAP', body: 'Files by part number, the status of each element and documents ready for the customer.' },
-        { title: 'Tooling', body: 'Actions on molds and tools captured right on the floor from a kiosk, with history per tool.' },
-        { title: 'Component traceability (coming soon)', body: 'Which lot of each BOM component went into each run, by shift and operator, to answer a claim in minutes.' },
-        { title: 'Andon system', body: 'Visibility into what is happening on the line, so you can react in time.' },
-        { title: 'Scrap, material receiving and audit', body: 'Scrap records, material receiving and audits in one place, with dashboards and alerts.' },
-        { title: 'Custom modules', body: 'If your process needs it, we build it. Each module is documented and approved with the plant before development.' },
-      ],
-      howTitle: 'Why it is different',
-      how: [
-        { title: 'Made for Tier 1 and Tier 2', body: 'Designed around the quality requirements of automotive suppliers.' },
-        { title: 'On-premise', body: 'One installation per site. Your data stays on your server and operations do not depend on the internet.' },
-        { title: 'By module', body: 'Adopt only what you need: each module works on its own.' },
-        { title: 'A team that knows the plant', body: 'Over a decade running every day on the production floor.' },
-      ],
-      proof: {
-        title: 'Real case: automotive supplier',
-        body: 'The plant depended on two legacy systems that grew separately for years. Today it runs on one modern platform installed on site: PPAP, Tooling and catalogs already migrated, with Traceability on the way. All without stopping operations.',
-      },
-      faqs: [
-        { q: 'What is PPAP and how does the system handle it?', a: 'PPAP (Production Part Approval Process) is how a supplier shows a customer it can produce a part that meets requirements. The platform organizes files by part number, shows the status of each element and generates documents ready for the customer.' },
-        { q: 'Is it cloud-based or installed in my plant?', a: 'It is installed in your plant (on-premise), with one installation per site. Your data stays on your server and operations do not depend on the internet.' },
-        { q: 'Do I have to buy every module?', a: 'No. You adopt only what you need, and each module works on its own.' },
-        { q: 'We already have a system. Do we have to shut it down?', a: 'No. We migrate by module and the old system keeps running while you validate the new one. You switch when you are sure.' },
-      ],
-      related: ['modernizacion', 'sistemas', 'soporte'],
+        'Dreambox Manufacturing: an on-premise, modular platform for Tier 1 and 2 automotive suppliers. PPAP, tooling, Andon, scrap and more. Schedule a demo.',
     },
 
     {
@@ -203,7 +165,7 @@ const en = {
         { q: 'Do we have to rewrite everything from scratch?', a: 'Not all at once. We start with the module that hurts most and move one at a time, with scope, price and date in writing for each.' },
         { q: 'How much does it cost to modernize a system?', a: 'It depends on the size and state of the system. Because it is modular, you can move in stages. We tell you in writing after the free assessment.' },
       ],
-      related: ['sistemas', 'manufactura', 'soporte'],
+      related: ['sistemas', 'manufacturing', 'soporte'],
     },
 
     {

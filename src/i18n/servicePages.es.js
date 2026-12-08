@@ -173,86 +173,18 @@ const es = {
           a: 'Sí. Puedes contratar un mantenimiento mensual para actualizaciones, mejoras y soporte. Es opcional y sin contrato largo.',
         },
       ],
-      related: ['modernizacion', 'manufactura', 'automatizacion'],
+      related: ['modernizacion', 'manufacturing', 'automatizacion'],
     },
 
     {
-      id: 'manufactura',
+      // Manufactura tiene su propia página (src/pages/Manufacturing.jsx); aquí solo aporta ruta, título y descripción.
+      id: 'manufacturing',
       icon: 'Factory',
-      path: '/software-para-manufactura',
+      path: '/manufactura',
       name: 'Software para manufactura',
-      title: 'Software para manufactura en México | DreamBox Dev',
+      title: 'Software para manufactura: PPAP, herramental y Andon | DreamBox Dev',
       description:
-        'Plataforma para plantas y proveedores automotrices: PPAP, herramental, Andon, scrap y trazabilidad. Instalada en tu planta, por módulos. Agenda una demo.',
-      eyebrow: 'Dreambox Manufacturing',
-      h1: 'Software para manufactura hecho desde el piso de producción',
-      intro:
-        'Dreambox Manufacturing nació del sistema que desarrollamos y mantenemos desde hace más de 10 años para una planta de autopartes. Reúne PPAP, herramental, Andon, scrap y más en una plataforma moderna que se instala en tu planta.',
-      problemsTitle: 'Para plantas que hoy lidian con esto',
-      problems: [
-        'Los expedientes PPAP viven en carpetas y correos, y armarlos para el cliente toma días.',
-        'Lo que pasa con moldes y herramientas se registra en papel, si es que se registra.',
-        'Ante un reclamo, encontrar qué lote se usó en cada corrida lleva demasiado tiempo.',
-        'La información de calidad y producción está repartida en sistemas que no se hablan.',
-        'Las soluciones grandes son demasiado costosas o no se adaptan a cómo trabaja tu planta.',
-      ],
-      includesTitle: 'Módulos de la plataforma',
-      includes: [
-        {
-          title: 'PPAP',
-          body: 'Expedientes por número de parte, estatus de cada elemento y documentos listos para el cliente.',
-        },
-        {
-          title: 'Herramental',
-          body: 'Acciones sobre moldes y herramientas capturadas directo en piso desde un kiosco, con historial por herramental.',
-        },
-        {
-          title: 'Trazabilidad de componentes (próximamente)',
-          body: 'Qué lote de cada componente del BOM entró en cada corrida, por turno y operador, para responder un reclamo en minutos.',
-        },
-        {
-          title: 'Sistema Andon',
-          body: 'Visibilidad de lo que ocurre en la línea, para reaccionar a tiempo.',
-        },
-        {
-          title: 'Scrap, recibo de material y auditoría',
-          body: 'Registro de scrap, recepción de material y auditorías en un solo lugar, con dashboards y alertas.',
-        },
-        {
-          title: 'Módulos a la medida',
-          body: 'Si tu proceso lo necesita, lo construimos. Cada módulo se documenta y se aprueba con la planta antes de desarrollarse.',
-        },
-      ],
-      howTitle: 'Por qué es diferente',
-      how: [
-        { title: 'Hecha para Tier 1 y Tier 2', body: 'Pensada para los requisitos de calidad de los proveedores automotrices.' },
-        { title: 'On-premise', body: 'Una instalación por sucursal. Tus datos se quedan en tu servidor y la operación no depende de internet.' },
-        { title: 'Por módulos', body: 'Adopta solo los que necesitas: cada uno funciona por separado.' },
-        { title: 'Un equipo que conoce la planta', body: 'Más de una década operando todos los días en piso de producción.' },
-      ],
-      proof: {
-        title: 'Caso real: proveedor automotriz',
-        body: 'La planta dependía de dos sistemas legacy que crecieron por separado durante años. Hoy opera con una sola plataforma moderna instalada en sitio: PPAP, Herramental y catálogos ya migrados, y Trazabilidad en camino. Todo sin detener la operación.',
-      },
-      faqs: [
-        {
-          q: '¿Qué es PPAP y cómo lo maneja el sistema?',
-          a: 'PPAP (Production Part Approval Process) es el proceso con el que un proveedor demuestra a su cliente que puede producir una parte cumpliendo los requisitos. La plataforma organiza los expedientes por número de parte, muestra el estatus de cada elemento y genera documentos listos para el cliente.',
-        },
-        {
-          q: '¿Se instala en la nube o en mi planta?',
-          a: 'Se instala en tu planta (on-premise), con una instalación por sucursal. Tus datos se quedan en tu servidor y la operación no depende de internet.',
-        },
-        {
-          q: '¿Tengo que comprar todos los módulos?',
-          a: 'No. Adoptas solo los que necesitas, y cada uno funciona por separado.',
-        },
-        {
-          q: '¿Ya tenemos un sistema, hay que apagarlo?',
-          a: 'No. Migramos por módulos y el sistema anterior sigue operando mientras validas el nuevo. Cambias cuando estás seguro.',
-        },
-      ],
-      related: ['modernizacion', 'sistemas', 'soporte'],
+        'Dreambox Manufacturing: plataforma on-premise y por módulos para proveedores automotrices Tier 1 y 2. PPAP, herramental, Andon, scrap y más. Agenda una demo.',
     },
 
     {
@@ -330,7 +262,7 @@ const es = {
           a: 'Depende del tamaño y el estado del sistema. Como es por módulos, puedes avanzar por etapas. Te lo decimos por escrito después del diagnóstico gratuito.',
         },
       ],
-      related: ['sistemas', 'manufactura', 'soporte'],
+      related: ['sistemas', 'manufacturing', 'soporte'],
     },
 
     {

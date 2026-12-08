@@ -7,14 +7,21 @@ import { useT } from '../../i18n'
 const socialNames = { linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook', github: 'GitHub' }
 
 // Footer al estilo Apple: tipografía pequeña, gris, columnas y una línea fina.
-// page: página actual ("home" o "privacy"); fuera de la principal, los enlaces a secciones llevan a la página de inicio.
+// page: página actual ("home", "privacy", "manufacturing" o el id de una página de servicio); fuera de la principal, los enlaces a secciones llevan a la página de inicio.
 export default function Footer({ page = 'home' }) {
   const t = useT()
   const f = t.footer
   const base = page === 'home' ? '' : t.paths.home
   const social = Object.entries(site.social).filter(([, url]) => url)
   const cols = [
-    { title: f.company, links: [...t.nav, { label: f.contactLink, href: '#contacto' }].map((l) => ({ ...l, href: base + l.href })) },
+    {
+      title: f.company,
+      links: [
+        ...t.nav.filter((l) => l.href.startsWith('#')).map((l) => ({ ...l, href: base + l.href })),
+        // Todas las páginas tienen formulario menos la de privacidad, que lleva al de inicio.
+        { label: f.contactLink, href: page === 'privacy' ? `${base}#contacto` : '#contacto' },
+      ],
+    },
     {
       title: f.services,
       links: [
