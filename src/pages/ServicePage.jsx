@@ -11,6 +11,7 @@ import Contact from '../components/sections/Contact'
 import Footer from '../components/sections/Footer'
 import Header from '../components/sections/Header'
 import ServiceHeroVisual from '../components/services/ServiceHeroVisual'
+import ServiceSteps from '../components/services/ServiceSteps'
 import { serviceIcons } from '../components/services/serviceIcons'
 
 // Entrada escalonada del texto del banner (después del titular, que cae letra por letra).
@@ -123,22 +124,7 @@ export default function ServicePage({ id }) {
             </div>
           </section>
 
-          <section className="bg-navy-deep py-16 text-white md:py-24">
-            <div className="wrap">
-              <Reveal as="h2" className="headline max-w-[20ch]">
-                {page.howTitle}
-              </Reveal>
-              <ol className={`mt-10 grid gap-8 sm:grid-cols-2 ${page.how.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
-                {page.how.map((step, i) => (
-                  <Reveal as="li" key={step.title} delay={i * 0.05}>
-                    <span className="text-[15px] font-semibold tabular-nums text-brand-light">0{i + 1}</span>
-                    <h3 className="mt-2 text-[21px] font-semibold leading-snug tracking-[-0.01em]">{step.title}</h3>
-                    <p className="mt-2 text-[16px] leading-normal text-white/70">{step.body}</p>
-                  </Reveal>
-                ))}
-              </ol>
-            </div>
-          </section>
+          <ServiceSteps title={page.howTitle} steps={page.how} />
 
           {page.proof && (
             <section className="wrap pt-16 md:pt-24">
