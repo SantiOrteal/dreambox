@@ -97,6 +97,7 @@ export default function Services() {
   const t = useT()
   const { services, servicesSection: copy } = t
   const section = useRef(null)
+  const list = useRef(null)
   const pillRow = useRef(null)
   const listTabs = useRef([])
   const pillTabs = useRef([])
@@ -133,6 +134,24 @@ export default function Services() {
     setPlaying(true)
     setHovered(false)
   }
+
+  // La lista de escritorio reserva el alto del servicio con más detalle. Así, al cambiar de servicio (solo o con
+  // un clic) la sección no crece ni se encoge, y el contenido de abajo no salta mientras se hace scroll.
+  useEffect(() => {
+    const el = list.current
+    if (!el) return
+    const measure = () => {
+      const rows = [...el.children]
+      const heads = rows.reduce((sum, row) => sum + row.offsetHeight - row.querySelector('[data-detail-wrap]').offsetHeight, 0)
+      const detail = Math.max(...rows.map((row) => row.querySelector('[data-detail]').offsetHeight))
+      el.style.minHeight = `${heads + detail}px`
+    }
+    measure()
+    // Vuelve a medir si cambia el ancho o terminan de cargar las fuentes.
+    const observer = new ResizeObserver(measure)
+    el.querySelectorAll('[data-detail]').forEach((d) => observer.observe(d))
+    return () => observer.disconnect()
+  }, [])
 
   // En móvil, mantiene visible la pestaña activa dentro de su fila (sin mover la página).
   useEffect(() => {
@@ -203,7 +222,7 @@ export default function Services() {
           </div>
 
           {/* Escritorio: lista vertical; el servicio activo se despliega con su detalle */}
-          <div {...pauseOnHover} role="tablist" aria-label={copy.tabsLabel} aria-orientation="vertical" className="hidden lg:block">
+          <div ref={list} {...pauseOnHover} role="tablist" aria-label={copy.tabsLabel} aria-orientation="vertical" className="hidden lg:block">
             {services.map((s, i) => {
               const Icon = icons[s.icon]
               const selected = i === active
@@ -239,13 +258,14 @@ export default function Services() {
 
                   {/* Todo el detalle queda en el HTML (SEO); solo se despliega el del servicio activo */}
                   <div
+                    data-detail-wrap
                     aria-hidden={!selected}
                     className={`grid transition-[grid-template-rows,opacity] duration-400 ease-out motion-reduce:transition-none ${
                       selected ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <div className="pb-6 pl-14">
+                      <div data-detail className="pb-6 pl-14">
                         <p className="text-[16px] leading-normal text-ink-muted">{s.body}</p>
                         <ul className="mt-3 space-y-1 text-[15px] text-ink">
                           {s.points.map((p) => (
