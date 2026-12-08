@@ -3,11 +3,13 @@ import { renderToString } from 'react-dom/server'
 import App from './App.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Manufacturing from './pages/Manufacturing.jsx'
+import ServicePage from './pages/ServicePage.jsx'
 import { LangProvider, dictionaries } from './i18n'
 import { site } from './content/site'
 
 export { dictionaries }
 
+// Inicio, privacidad y manufactura tienen su propio componente; el resto son páginas de servicio.
 const pages = { home: App, privacy: Privacy, manufacturing: Manufacturing }
 
 export function render(page = 'home', lang = 'es') {
@@ -15,10 +17,49 @@ export function render(page = 'home', lang = 'es') {
   return renderToString(
     <StrictMode>
       <LangProvider lang={lang}>
-        <Page />
+          {Page ? <Page /> : <ServicePage id={page} />}
       </LangProvider>
     </StrictMode>,
   )
+}
+
+// Datos estructurados de una página de servicio: el servicio, la ruta de navegación y sus preguntas frecuentes.
+export function serviceStructuredData(id, lang = 'es') {
+  const t = dictionaries[lang]
+  const page = t.servicePages.pages.find((p) => p.id === id)
+  const url = `${site.url}${page.path}`
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: page.name,
+      description: page.description,
+      url,
+      serviceType: page.name,
+      provider: { '@id': `${site.url}/#organization`, '@type': 'ProfessionalService', name: site.legalName, url: `${site.url}${t.paths.home}` },
+      areaServed: { '@type': 'Country', name: t.meta.country },
+      inLanguage: t.locale,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.servicePages.ui.breadcrumbHome, item: `${site.url}${t.paths.home}` },
+        { '@type': 'ListItem', position: 2, name: page.name, item: url },
+      ],
+    },
+    // Solo si la página muestra preguntas frecuentes (manufactura no las tiene).
+    page.faqs && {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      inLanguage: t.locale,
+      mainEntity: page.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ].filter(Boolean)
 }
 
 // Datos estructurados (schema.org) para que Google entienda la empresa, sus servicios y el FAQ, en cada idioma.

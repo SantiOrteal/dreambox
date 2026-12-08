@@ -57,7 +57,7 @@ export default function Manufacturing() {
                   </div>
                 </div>
               </div>
-              <ManufacturingVideo className="mt-10 md:mt-12" />
+              <ManufacturingVideo id="video" className="mt-10 md:mt-12" />
             </div>
           </section>
 

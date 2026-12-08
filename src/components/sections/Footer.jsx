@@ -7,7 +7,7 @@ import { useT } from '../../i18n'
 const socialNames = { linkedin: 'LinkedIn', instagram: 'Instagram', facebook: 'Facebook', github: 'GitHub' }
 
 // Footer al estilo Apple: tipografía pequeña, gris, columnas y una línea fina.
-// page: página actual ("home", "privacy" o "manufacturing"); fuera de la principal, los enlaces a secciones llevan a la página de inicio.
+// page: página actual ("home", "privacy", "manufacturing" o el id de una página de servicio); fuera de la principal, los enlaces a secciones llevan a la página de inicio.
 export default function Footer({ page = 'home' }) {
   const t = useT()
   const f = t.footer
@@ -18,15 +18,14 @@ export default function Footer({ page = 'home' }) {
       title: f.company,
       links: [
         ...t.nav.filter((l) => l.href.startsWith('#')).map((l) => ({ ...l, href: base + l.href })),
-        // La página de manufactura tiene su propio formulario.
-        { label: f.contactLink, href: page === 'manufacturing' ? '#contacto' : `${base}#contacto` },
+        // Todas las páginas tienen formulario menos la de privacidad, que lleva al de inicio.
+        { label: f.contactLink, href: page === 'privacy' ? `${base}#contacto` : '#contacto' },
       ],
     },
     {
       title: f.services,
       links: [
-        ...t.services.map((s) => ({ label: s.title, href: `${base}#servicios` })),
-        { label: t.manufacturing.eyebrow, href: t.paths.manufacturing },
+        ...t.servicePages.pages.map((p) => ({ label: p.name, href: p.path })),
       ],
     },
     {

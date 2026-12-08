@@ -5,6 +5,7 @@ import './index.css'
 import App from './App.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Manufacturing from './pages/Manufacturing.jsx'
+import ServicePage from './pages/ServicePage.jsx'
 import { LangProvider, routeFromPath } from './i18n'
 
 // La elección automática de idioma (y su redirección) ocurre antes, en un script dentro de index.html.
@@ -28,11 +29,12 @@ if (page === 'home') {
 }
 
 const root = document.getElementById('root')
+// Inicio, privacidad y manufactura tienen su propio componente; el resto son páginas de servicio.
 const Page = { home: App, privacy: Privacy, manufacturing: Manufacturing }[page]
 const app = (
   <StrictMode>
     <LangProvider lang={lang}>
-      <Page />
+      {Page ? <Page /> : <ServicePage id={page} />}
     </LangProvider>
   </StrictMode>
 )

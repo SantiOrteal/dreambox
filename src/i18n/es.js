@@ -8,17 +8,14 @@ const es = {
   paths: { home: '/', privacy: '/privacidad', manufacturing: '/manufactura' },
 
   meta: {
-    title: 'Soporte IT, software a la medida y manufactura | DreamBox Dev',
+    title: 'Soporte IT y software para empresas en México | DreamBox Dev',
     description:
-      'Soporte IT, software a la medida y plataformas para manufactura. Más de 10 años construyendo y manteniendo sistemas para empresas en México. Diagnóstico gratuito.',
+      'Soporte técnico, mantenimiento y software a la medida para empresas en México. Más de 10 años haciendo que los sistemas funcionen. Diagnóstico gratuito.',
     keywords:
       'soporte IT para empresas, soporte de software, mantenimiento de software, software a la medida, software para manufactura, PPAP, trazabilidad, sistema Andon, modernización de sistemas legacy, desarrollo .NET, SQL Server, integración Mercado Libre, reportes ERP, desarrollo web, automatización con IA, México',
     ogTitle: 'DreamBox Dev | Tecnología que funciona, con un equipo que responde',
     ogDescription: 'Soporte IT, software a la medida y plataformas para manufactura. Más de 10 años construyendo sistemas. Agenda un diagnóstico gratuito.',
     ogImageAlt: 'DreamBox Dev, soporte IT y soluciones tecnológicas para empresas',
-    manufacturingTitle: 'Software para manufactura: PPAP, herramental y Andon | DreamBox Dev',
-    manufacturingDescription:
-      'Dreambox Manufacturing: plataforma on-premise y por módulos para proveedores automotrices Tier 1 y 2. PPAP, herramental, Andon, scrap y más. Agenda una demo.',
     privacyTitle: 'Aviso de privacidad y cookies | DreamBox Dev',
     privacyDescription:
       'Qué datos recopila DreamBox Dev, para qué los usa, qué cookies usa el sitio y cómo ejercer tus derechos ARCO.',
@@ -47,7 +44,8 @@ const es = {
   },
 
   nav: [
-    { label: 'Servicios', href: '#servicios' },
+    // menu: muestra debajo las páginas de cada servicio (escritorio: menú desplegable; celular: lista).
+    { label: 'Servicios', href: '#servicios', menu: true },
     { label: 'Manufactura', href: '/manufactura' },
     { label: 'Proyectos', href: '#construido' },
     { label: 'Cómo trabajamos', href: '#proceso' },
@@ -55,10 +53,10 @@ const es = {
     { label: 'Preguntas', href: '#preguntas' },
   ],
 
-  header: { mainNav: 'Principal', mobileNav: 'Menú', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú' },
+  header: { mainNav: 'Principal', mobileNav: 'Menú', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', allServices: 'Ver todos los servicios' },
 
   hero: {
-    eyebrow: 'Soporte y software para empresas en México',
+    eyebrow: 'Soporte IT y software para empresas en México',
     title: 'Tecnología que funciona, con un equipo que responde.',
     subtitle:
       'Desde hace más de 10 años construimos y mantenemos los sistemas de los que dependen las empresas: soporte diario, software a la medida y plataformas para manufactura.',
@@ -92,7 +90,7 @@ const es = {
   },
 
   servicesSection: {
-    title: 'Todo lo que tu empresa necesita en tecnología.',
+    title: 'Soporte IT y software: todo lo que tu empresa necesita.',
     subtitle: 'Del soporte diario al software a la medida, sin coordinar a cinco proveedores.',
     tabsLabel: 'Servicios',
     pause: 'Pausar avance automático',

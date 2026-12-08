@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import Logo from '../Logo'
 import LangSwitch from '../LangSwitch'
+import ServicesMenu from './ServicesMenu'
+import { serviceIcons } from '../services/serviceIcons'
 import { useT } from '../../i18n'
 
 // Barra fina a todo el ancho, como apple.com: material translúcido y una línea inferior.
@@ -29,11 +31,15 @@ export default function Header({ page = 'home' }) {
         <Logo animated href={page === 'home' ? '#inicio' : t.paths.home} />
 
         <nav aria-label={t.header.mainNav} className="hidden items-center gap-7 lg:flex">
-          {t.nav.map((item) => (
-            <a key={item.href} href={link(item.href)} className="py-3 text-[13px] text-ink/80 transition-colors hover:text-ink">
-              {item.label}
-            </a>
-          ))}
+          {t.nav.map((item) =>
+            item.menu ? (
+              <ServicesMenu key={item.href} label={item.label} href={link(item.href)} current={page} />
+            ) : (
+              <a key={item.href} href={link(item.href)} className="py-3 text-[13px] text-ink/80 transition-colors hover:text-ink">
+                {item.label}
+              </a>
+            ),
+          )}
         </nav>
 
         <div className="flex items-center gap-1">
@@ -65,19 +71,40 @@ export default function Header({ page = 'home' }) {
             transition={{ type: 'spring', bounce: 0, duration: 0.45 }}
             className="overflow-hidden bg-white lg:hidden"
           >
-            <div className="wrap pt-6">
+            {/* Con la lista de servicios puede no caber en celulares chicos: se desplaza */}
+            <div className="wrap h-full overflow-y-auto overscroll-contain pb-24 pt-6">
               {t.nav.map((item, i) => (
-                <motion.a
+                <motion.div
                   key={item.href}
-                  href={link(item.href)}
-                  onClick={() => setOpen(false)}
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.05 + i * 0.04, duration: 0.3 }}
-                  className="block py-2.5 text-[28px] font-semibold tracking-tight text-ink"
                 >
-                  {item.label}
-                </motion.a>
+                  <a href={link(item.href)} onClick={() => setOpen(false)} className="block py-2.5 text-[28px] font-semibold tracking-tight text-ink">
+                    {item.label}
+                  </a>
+                  {/* Debajo de "Servicios", la página de cada servicio */}
+                  {item.menu && (
+                    <ul className="mb-2 grid grid-cols-2 gap-x-4 gap-y-1">
+                      {t.servicePages.pages.map((p) => {
+                        const Icon = serviceIcons[p.icon]
+                        return (
+                          <li key={p.id}>
+                            <a
+                              href={p.path}
+                              onClick={() => setOpen(false)}
+                              aria-current={p.id === page ? 'page' : undefined}
+                              className="flex items-center gap-2 py-1.5 text-[15px] leading-snug text-ink-muted active:text-ink"
+                            >
+                              <Icon className="h-4 w-4 shrink-0 text-brand" />
+                              {p.name}
+                            </a>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  )}
+                </motion.div>
               ))}
               <a href="#contacto" onClick={() => setOpen(false)} className="btn-primary mt-8 w-full py-3">
                 {t.common.cta}
