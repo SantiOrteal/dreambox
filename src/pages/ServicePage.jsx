@@ -1,17 +1,27 @@
-import { MotionConfig } from 'motion/react'
-import { ArrowRight, Boxes, Check, ChevronRight, Factory, Globe, Headset, RefreshCw, Sparkles } from 'lucide-react'
+import { MotionConfig, motion, useReducedMotion } from 'motion/react'
+import { ArrowRight, Check, ChevronRight } from 'lucide-react'
 import { site } from '../content/site'
 import { useT } from '../i18n'
 import Backdrop from '../components/Backdrop'
 import CookieBanner from '../components/CookieBanner'
-import LangSwitch from '../components/LangSwitch'
-import Logo from '../components/Logo'
 import Reveal from '../components/Reveal'
+import SplitText from '../components/SplitText'
 import WhatsAppButton from '../components/WhatsAppButton'
 import Contact from '../components/sections/Contact'
 import Footer from '../components/sections/Footer'
+import Header from '../components/sections/Header'
+import ServiceHeroVisual from '../components/services/ServiceHeroVisual'
+import { serviceIcons } from '../components/services/serviceIcons'
 
-const icons = { Boxes, Factory, Globe, Headset, RefreshCw, Sparkles }
+// Entrada escalonada del texto del banner (después del titular, que cae letra por letra).
+function useRise() {
+  const reduce = useReducedMotion()
+  return (delay) => ({
+    initial: reduce ? { opacity: 0 } : { opacity: 0, transform: 'translateY(12px)' },
+    animate: { opacity: 1, transform: 'translateY(0px)' },
+    transition: { duration: 0.5, ease: [0.23, 1, 0.32, 1], delay },
+  })
+}
 
 // Página de un servicio (SEO): responde una búsqueda concreta y termina en el formulario de contacto.
 // Los textos están en src/i18n/servicePages.es.js y servicePages.en.js.
@@ -19,7 +29,8 @@ export default function ServicePage({ id }) {
   const t = useT()
   const { ui, pages } = t.servicePages
   const page = pages.find((p) => p.id === id)
-  const Icon = icons[page.icon]
+  const Icon = serviceIcons[page.icon]
+  const rise = useRise()
   const whatsapp = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.common.whatsappMessage)}`
 
   return (
@@ -33,20 +44,10 @@ export default function ServicePage({ id }) {
           {t.common.skipToContent}
         </a>
 
-        <header className="material sticky top-0 z-50 border-b border-black/8">
-          <div className="wrap flex h-12 items-center justify-between">
-            <Logo href={t.paths.home} />
-            <div className="flex items-center gap-1">
-              <LangSwitch page={id} className="mr-1" />
-              <a href="#contacto" className="btn-primary hit hidden px-3.5 py-1.5 text-[13px] sm:inline-flex">
-                {t.common.cta}
-              </a>
-            </div>
-          </div>
-        </header>
+        <Header page={id} />
 
         <main id="contenido">
-          <section className="wrap pb-16 pt-8 md:pb-24 md:pt-10">
+          <section className="wrap pb-16 pt-20 md:pb-24 md:pt-22">
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-1 text-[14px] text-ink-muted">
                 <li>
@@ -63,24 +64,29 @@ export default function ServicePage({ id }) {
               </ol>
             </nav>
 
-            <div className="mt-10 max-w-3xl md:mt-16">
-              <p className="flex items-center gap-2.5 text-[16px] font-semibold text-brand sm:text-[17px]">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-white" aria-hidden="true">
-                  <Icon className="h-5 w-5" />
-                </span>
-                {page.eyebrow}
-              </p>
-              <h1 className="display mt-5">{page.h1}</h1>
-              <p className="mt-6 text-[19px] leading-[1.5] text-ink-muted sm:text-[21px]">{page.intro}</p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <a href="#contacto" className="btn-primary px-6 py-3 text-[17px]">
-                  {ui.primary}
-                </a>
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="link text-[17px]">
-                  {ui.secondary} <ChevronRight className="h-4 w-4" />
-                </a>
+            {/* Banner: texto a la izquierda y la escena animada del servicio a la derecha (abajo en celular) */}
+            <div className="mt-8 grid items-center gap-10 md:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-14">
+              <div>
+                <motion.p {...rise(0)} className="text-[16px] font-semibold text-brand sm:text-[17px]">
+                  {page.eyebrow}
+                </motion.p>
+                <SplitText as="h1" trigger="load" text={page.h1} delay={0.1} stagger={0.012} className="display mt-5 lg:text-[3.5rem] lg:leading-[1.05]" />
+                <motion.p {...rise(0.45)} className="mt-6 text-[19px] leading-[1.5] text-ink-muted sm:text-[21px]">
+                  {page.intro}
+                </motion.p>
+                <motion.div {...rise(0.55)} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <a href="#contacto" className="btn-primary px-6 py-3 text-[17px]">
+                    {ui.primary}
+                  </a>
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="link text-[17px]">
+                    {ui.secondary} <ChevronRight className="h-4 w-4" />
+                  </a>
+                </motion.div>
+                <motion.p {...rise(0.65)} className="mt-4 text-[14px] text-ink-muted">
+                  {ui.takeawayPrice}
+                </motion.p>
               </div>
-              <p className="mt-4 text-[14px] text-ink-muted">{ui.takeawayPrice}</p>
+              <ServiceHeroVisual id={id} Icon={Icon} />
             </div>
           </section>
 

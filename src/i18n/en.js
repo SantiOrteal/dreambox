@@ -42,7 +42,7 @@ const en = {
   },
 
   nav: [
-    { label: 'Services', href: '#servicios' },
+    { label: 'Services', href: '#servicios', menu: true },
     { label: 'Manufacturing', href: '/en/manufacturing' },
     { label: 'Projects', href: '#construido' },
     { label: 'How we work', href: '#proceso' },
@@ -50,7 +50,7 @@ const en = {
     { label: 'FAQ', href: '#preguntas' },
   ],
 
-  header: { mainNav: 'Main', mobileNav: 'Menu', openMenu: 'Open menu', closeMenu: 'Close menu' },
+  header: { mainNav: 'Main', mobileNav: 'Menu', openMenu: 'Open menu', closeMenu: 'Close menu', allServices: 'See all services' },
 
   hero: {
     eyebrow: 'IT support and custom software for businesses',

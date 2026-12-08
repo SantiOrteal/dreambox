@@ -44,7 +44,8 @@ const es = {
   },
 
   nav: [
-    { label: 'Servicios', href: '#servicios' },
+    // menu: muestra debajo las páginas de cada servicio (escritorio: menú desplegable; celular: lista).
+    { label: 'Servicios', href: '#servicios', menu: true },
     { label: 'Manufactura', href: '/manufactura' },
     { label: 'Proyectos', href: '#construido' },
     { label: 'Cómo trabajamos', href: '#proceso' },
@@ -52,7 +53,7 @@ const es = {
     { label: 'Preguntas', href: '#preguntas' },
   ],
 
-  header: { mainNav: 'Principal', mobileNav: 'Menú', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú' },
+  header: { mainNav: 'Principal', mobileNav: 'Menú', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', allServices: 'Ver todos los servicios' },
 
   hero: {
     eyebrow: 'Soporte IT y software para empresas en México',

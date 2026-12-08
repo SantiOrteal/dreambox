@@ -10,7 +10,7 @@ const track = (action) => window.gtag?.('event', 'video_manufactura', { action }
 // descarga la portada, así que no afecta la velocidad de la página. Al terminar ofrece agendar la demo.
 //
 // Para comparar la página sin el video: agrega ?video=off a la dirección.
-export default function ManufacturingVideo({ className }) {
+export default function ManufacturingVideo({ id, className }) {
   const { manufacturing: m } = useT()
   const v = m.video
   const video = useRef(null)
@@ -54,7 +54,7 @@ export default function ManufacturingVideo({ className }) {
   }
 
   return (
-    <figure className={className}>
+    <figure id={id} className={`scroll-mt-20 ${className}`}>
       <div className="relative aspect-4/5 overflow-hidden rounded-[24px] bg-navy-deep sm:aspect-video">
         {src && (
           <video

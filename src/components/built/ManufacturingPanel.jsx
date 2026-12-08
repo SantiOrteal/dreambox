@@ -1,10 +1,10 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Play } from 'lucide-react'
 import { useT } from '../../i18n'
 import { preselectService } from '../../lib/contactIntent'
 import Rich from '../manufacturing/Rich'
-import ManufacturingVideo from './ManufacturingVideo'
 
-// Pestaña de manufactura: presenta la plataforma con el video. El detalle está en su propia página (pages/Manufacturing.jsx).
+// Pestaña de manufactura: presenta la plataforma y lleva a su página (pages/Manufacturing.jsx), donde está el video.
+// Aquí solo se muestra la portada del video como enlace: la portada no descarga el video.
 export default function ManufacturingPanel() {
   const t = useT()
   const m = t.manufacturing
@@ -30,7 +30,26 @@ export default function ManufacturingPanel() {
         </div>
       </div>
 
-      <ManufacturingVideo className="mt-10 md:mt-12" />
+      <a
+        href={`${t.paths.manufacturing}#video`}
+        className="group relative mt-10 block aspect-4/5 overflow-hidden rounded-[24px] bg-navy-deep sm:aspect-21/9 md:mt-12"
+      >
+        <picture>
+          <source media="(min-width: 640px)" srcSet={`/media/manufactura-${m.video.lang}-wide-poster.webp`} />
+          <img
+            src={`/media/manufactura-${m.video.lang}-tall-poster.webp`}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+          />
+        </picture>
+        <span className="absolute inset-0 bg-navy-deep/40 transition-colors duration-150 group-hover:bg-navy-deep/25" />
+        <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 whitespace-nowrap rounded-full bg-brand py-3.5 pl-5 pr-6 text-[17px] font-medium text-white shadow-[0_12px_32px_-8px_rgba(11,26,63,0.6)] transition-[scale,background-color] duration-150 group-hover:bg-brand-hover group-active:scale-[0.97]">
+          <Play className="h-5 w-5 fill-current" />
+          {m.video.play}
+        </span>
+      </a>
     </div>
   )
 }
