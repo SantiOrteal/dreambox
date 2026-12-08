@@ -33,8 +33,8 @@ export default function ServiceProblems({ title, problems }) {
   return (
     <section className="bg-paper/60 py-16 md:py-24">
       <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        {/* En escritorio el titular acompaña la lista mientras se recorre */}
-        <div className="lg:sticky lg:top-24 lg:self-start">
+        {/* En escritorio el titular queda fijo en su lugar, centrado a la altura de la lista */}
+        <div className="lg:self-center">
           <Reveal as="h2" className="headline">
             {title}
           </Reveal>
