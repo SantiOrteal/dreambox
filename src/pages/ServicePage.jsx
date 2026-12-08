@@ -11,6 +11,7 @@ import Contact from '../components/sections/Contact'
 import Footer from '../components/sections/Footer'
 import Header from '../components/sections/Header'
 import ServiceHeroVisual from '../components/services/ServiceHeroVisual'
+import ServiceProblems from '../components/services/ServiceProblems'
 import ServiceSteps from '../components/services/ServiceSteps'
 import { serviceIcons } from '../components/services/serviceIcons'
 
@@ -91,21 +92,7 @@ export default function ServicePage({ id }) {
             </div>
           </section>
 
-          <section className="bg-paper/60 py-16 md:py-24">
-            <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-              <Reveal as="h2" className="headline">
-                {page.problemsTitle}
-              </Reveal>
-              <Reveal as="ul" delay={0.06} className="space-y-4">
-                {page.problems.map((problem) => (
-                  <li key={problem} className="flex items-start gap-3 text-[18px] leading-[1.45] text-ink">
-                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-                    {problem}
-                  </li>
-                ))}
-              </Reveal>
-            </div>
-          </section>
+          <ServiceProblems title={page.problemsTitle} problems={page.problems} />
 
           <section className="wrap py-16 md:py-24">
             <Reveal as="h2" className="headline max-w-[20ch]">
